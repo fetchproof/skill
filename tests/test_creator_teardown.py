@@ -416,6 +416,39 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class TestTranscriptVerdict(unittest.TestCase):
+    """Install-test rules for a direct YouTube transcript call. YouTube letting us through is never a failure."""
+
+    def test_real_transcript_passes(self):
+        body = {"success": True, "credits_charged": 1, "transcript": [{"text": "hello"}]}
+        self.assertEqual(ct.transcript_verdict(200, body), ("pass", "transcript"))
+        self.assertEqual(ct.transcript_verdict(200, {"success": True, "transcript_only_text": "hi"})[0], "pass")
+
+    def test_paid_gate_passes(self):
+        s, b = fx("requires_paid_pack.json")
+        self.assertEqual(ct.transcript_verdict(s, b), ("pass", "requires_paid_pack"))
+
+    def test_success_without_data_is_flagged(self):
+        for body in ({"success": True, "transcript": []}, {"success": True}, {"success": True, "transcript_only_text": ""}):
+            self.assertEqual(ct.transcript_verdict(200, body)[0], "flag", body)
+
+    def test_other_errors_reported_as_is(self):
+        v = ct.transcript_verdict(502, {"success": False, "error": "internal_server_error"})
+        self.assertEqual(v, ("error", "HTTP 502: internal_server_error"))
+        self.assertEqual(ct.transcript_verdict(402, {"error": "insufficient_credits"})[0], "error")
+
+
+@unittest.skipUnless(os.environ.get("FETCHPROOF_LIVE") == "1" and os.environ.get("FETCHPROOF_API_KEY"),
+                     "live check: set FETCHPROOF_LIVE=1 and FETCHPROOF_API_KEY (1 call, at most 1 credit)")
+class TestLiveYoutubeTranscript(unittest.TestCase):
+    def test_direct_call(self):
+        call = ct.http_transport(os.environ["FETCHPROOF_API_KEY"])
+        status, body = call("/v1/youtube/video/transcript", {"url": "https://www.youtube.com/watch?v=plN7JMbadRg"})
+        verdict, why = ct.transcript_verdict(status, body)
+        print(f"\nlive youtube transcript: {verdict} ({why})", file=sys.stderr)
+        self.assertNotEqual(verdict, "flag", why)
+
+
 class TestTranscriptCleaning(unittest.TestCase):
     def test_webvtt(self):
         vtt = "WEBVTT\n\n00:00:00.120 --> 00:00:01.240\nesta aquí mira\n\n00:00:01.280 --> 00:00:02.240\nes la teja\n"

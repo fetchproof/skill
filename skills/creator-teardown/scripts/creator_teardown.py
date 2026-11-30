@@ -241,6 +241,23 @@ def classify(status: int, body, payload: Callable[[dict], object]) -> str:
     return DATA
 
 
+def transcript_verdict(status: int, body) -> Tuple[str, str]:
+    """Install-test rule for one direct transcript call.
+
+    pass: real, non-empty transcript; or HTTP 402 requires_paid_pack (the source is walled for this key).
+    flag: success:true with no transcript and no error (data that isn't there).
+    error: anything else (e.g. a 502), reported as is."""
+    if isinstance(body, dict) and status == 402 and is_paid_gate(status, body):
+        return "pass", "requires_paid_pack"
+    if not isinstance(body, dict):
+        return "error", f"HTTP {status}: non-JSON body"
+    if 200 <= status < 300 and body.get("success") is True and not _codes(body):
+        text = _yt_transcript(body) if isinstance(body.get("transcript"), list) or "transcript_only_text" in body \
+            else _tt_transcript(body)
+        return ("pass", "transcript") if text else ("flag", "success:true with an empty transcript")
+    return "error", f"HTTP {status}: {body.get('error') or body.get('message') or 'unknown'}"
+
+
 # ---------------------------------------------------------------- ledger + client
 
 @dataclass
