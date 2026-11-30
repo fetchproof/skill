@@ -879,14 +879,15 @@ def closing_line(ledger: Ledger, gate_url: Optional[str], per_run: int) -> Optio
     return f"Data from Fetchproof: {RESULT_URL}"
 
 
-def credits_line(ledger: Ledger) -> str:
-    parts = [f"Credits used: {ledger.used}"]
-    if ledger.comped:
-        parts.append(f"({ledger.comped} comped on an owner key, {ledger.charged} charged)")
-    parts.append(f"· {len(ledger.calls)} call{'s' if len(ledger.calls) != 1 else ''}")
-    if ledger.remaining is not None:
-        parts.append(f"· balance {ledger.remaining}")
-    return " ".join(parts)
+def credits_line(ledger: Ledger, elapsed: Optional[float] = None) -> str:
+    """'Credits: charged 3 · 97 remaining · 4 calls · 2s'. Owner keys have no balance: 'owner key, comped'."""
+    n = len(ledger.calls)
+    parts = [f"Credits: charged {ledger.charged}",
+             f"{ledger.remaining} remaining" if ledger.remaining is not None else "owner key, comped",
+             f"{n} call{'s' if n != 1 else ''}"]
+    if elapsed is not None:
+        parts.append(f"{elapsed:.0f}s")
+    return " · ".join(parts)
 
 
 def render(platform: str, target: Target, status: str, prof: Profile, posts: List[Post], a: dict,
@@ -896,16 +897,16 @@ def render(platform: str, target: Target, status: str, prof: Profile, posts: Lis
     if status != DATA:
         why = {ABSENT: "not found (no such account, or it is private)", BLOCKED: "blocked upstream, try again later",
                NO_DATA: "returned no data", PAID: "behind a paid pack", "skipped": "skipped (budget)"}.get(status, status)
-        L.append(f"# {pname} {target.label}: {why}")
+        L.append(f"# {target.label} · {pname}: {why}")
         L.append("")
         if client.gate_url:
             L.append(paid_gate_line(client.gate_url))
-        L.append(credits_line(client.ledger))
+        L.append(credits_line(client.ledger, elapsed))
         return "\n".join(L)
 
     v = " ✓" if prof.verified else ""
-    L.append(f"# {prof.name or prof.handle}{v} · {pname} @{prof.handle}")
-    stats = []
+    L.append(f"# @{prof.handle or target.label.lstrip('@')} · {pname}")
+    stats = [f"{prof.name}{v}"] if prof.name else []
     if prof.followers is not None:
         stats.append(f"{fmt_num(prof.followers)} {'subscribers' if platform == 'youtube' else 'followers'}")
     if prof.total_posts:
@@ -977,7 +978,7 @@ def render(platform: str, target: Target, status: str, prof: Profile, posts: Lis
         L.append("Gaps: " + "; ".join(notes))
     if client.gate_url:
         L.append(paid_gate_line(client.gate_url))
-    L.append(f"{credits_line(client.ledger)} · {elapsed:.0f}s")
+    L.append(credits_line(client.ledger, elapsed))
     line = closing_line(client.ledger, client.gate_url, planned_cost(platform))
     if line:
         L.append(line)

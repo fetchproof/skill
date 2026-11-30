@@ -286,7 +286,7 @@ class TestBudget(unittest.TestCase):
         text, data = ct.run("@khaby.lame", None, tr, now=NOW)
         self.assertEqual([r for r, _ in tr.calls], ct.PLAN["tiktok"])
         self.assertEqual(data["credits"]["used"], 4)
-        self.assertIn("Credits used: 4", text)
+        self.assertIn("Credits: charged 4 · ", text)
         self.assertIn("## Hooks", text)
 
     def test_youtube_run_uses_five_credits(self):
@@ -353,6 +353,43 @@ class TestBudget(unittest.TestCase):
         self.assertEqual(sum(1 for r, _ in tr.calls if r == "/v1/youtube/video/transcript"), 1)
         self.assertIn("transcript: blocked", text)
         self.assertEqual(data["credits"]["used"], 3)
+
+
+class TestOutputFormat(unittest.TestCase):
+    def test_header_is_the_handle(self):
+        text, _ = ct.run("@khaby.lame", None, FakeTransport(tiktok_routes()), now=NOW)
+        lines = text.splitlines()
+        self.assertEqual(lines[0], "# @khaby.lame · TikTok")
+        self.assertTrue(lines[1].startswith("Khabane lame ✓ · 162.9M followers"))
+
+    def test_youtube_header(self):
+        text, _ = ct.run("yt:MrBeast", None, FakeTransport(youtube_routes()), now=NOW)
+        self.assertEqual(text.splitlines()[0], "# @MrBeast · YouTube")
+
+    def test_credits_line_with_balance(self):
+        led = ct.Ledger()
+        led.charged, led.remaining = 3, 97
+        led.calls = [ct.CallRecord("r", "l", ct.DATA, 1, 0, 200)] * 4
+        self.assertEqual(ct.credits_line(led, 2.2), "Credits: charged 3 · 97 remaining · 4 calls · 2s")
+
+    def test_credits_line_owner_key(self):
+        led = ct.Ledger()
+        led.comped = 4
+        led.calls = [ct.CallRecord("r", "l", ct.DATA, 0, 1, 200)] * 4
+        self.assertEqual(ct.credits_line(led, 2), "Credits: charged 0 · owner key, comped · 4 calls · 2s")
+
+    def test_paid_run_footer(self):
+        text, _ = ct.run("@khaby.lame", None, FakeTransport(tiktok_routes(remaining=500)), now=NOW)
+        lines = text.splitlines()
+        self.assertTrue(lines[-2].startswith("Credits: charged 4 · "))
+        self.assertEqual(lines[-1], "Data from Fetchproof: https://fetchproof.com/?utm_source=fetchproof-skill"
+                                    "&utm_medium=skill&utm_content=result")
+
+    def test_absent_header(self):
+        tr = FakeTransport({"/v1/tiktok/profile": (404, {"success": True, "credits_charged": 1,
+                                                          "credits_remaining": 99, "error": "not_found"})})
+        text, _ = ct.run("@nobody_here_123", None, tr, now=NOW)
+        self.assertTrue(text.startswith("# @nobody_here_123 · TikTok: not found"))
 
 
 class TestTeardown(unittest.TestCase):
