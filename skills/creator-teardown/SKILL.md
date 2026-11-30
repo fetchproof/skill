@@ -53,7 +53,7 @@ python3 scripts/creator_teardown.py <handle-or-url> [--platform tiktok|youtube|i
 
 - A profile URL picks the platform. A bare handle defaults to TikTok, so pass `--platform` when the user names another one (or use `yt:handle`, `ig:handle`, `x:handle`).
 - `--plan` shows the calls and worst-case credits without spending any.
-- `--max-credits N` caps the run (default 5). `--json` returns normalised data.
+- `--max-credits N` caps the run (default 5). `--max-calls N` caps calls, free ones included. `--json` returns normalised data.
 
 Needs `FETCHPROOF_API_KEY` in the environment. If it's missing the script prints a signup link: show it to the user and stop. Never ask the user to paste a key into the chat.
 

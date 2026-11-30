@@ -8,6 +8,10 @@ npx skills add fetchproof/skill
 
 New accounts get 100 free credits at signup, plus 100 more for saying how you found us. Credits never expire. Failed requests cost nothing.
 
+![Real creator-teardown run on @khaby.lame from a new 100-credit account: 162.9M followers, 8.3% engagement, 3 credits, balance 97](examples/teardown-khaby-lame.png)
+
+Real run, @khaby.lame on TikTok, 30 Nov 2026 at 3:34 PM CT, installed with `npx skills add fetchproof/skill` on a new 100-credit account: 4 calls, 3 credits, balance 100 → 97. Unedited output: [examples/khaby-lame.md](examples/khaby-lame.md).
+
 ## Skills
 
 | Skill | Give it | You get | Credits |
@@ -57,6 +61,7 @@ python3 scripts/creator_teardown.py https://www.youtube.com/@MrBeast
 python3 scripts/creator_teardown.py nike --platform instagram
 python3 scripts/creator_teardown.py @khaby.lame --plan        # calls + worst-case credits, spends nothing
 python3 scripts/creator_teardown.py @khaby.lame --json        # normalised data
+python3 scripts/creator_teardown.py @khaby.lame --max-calls 4 # hard cap on calls, free ones included
 ```
 
 ## How it works
@@ -76,7 +81,7 @@ Prepaid credits, no subscription. Freelance: $27 for 25,000 credits. Business: $
 python3 -m unittest discover -s tests
 ```
 
-Mocked fixtures only. No network, no key.
+Mocked fixtures only. No network, no key. `FETCHPROOF_LIVE=1` adds one live YouTube transcript check (at most 1 credit): a transcript or a `requires_paid_pack` 402 passes; `success: true` with no transcript fails.
 
 ## License
 
