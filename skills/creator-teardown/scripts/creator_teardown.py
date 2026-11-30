@@ -311,8 +311,9 @@ def http_transport(api_key: str, timeout: float = 90.0) -> Transport:
 
 
 class Client:
-    def __init__(self, transport: Transport, ledger: Ledger):
+    def __init__(self, transport: Transport, ledger: Ledger, max_calls: Optional[int] = None):
         self.transport = transport
+        self.max_calls = max_calls
         self.ledger = ledger
         self.gate_url: Optional[str] = None
         self.gated_routes: set = set()
@@ -325,7 +326,7 @@ class Client:
             self.ledger.calls.append(CallRecord(route, label, PAID, 0, 0, 402))
             return PAID, {}
         cost = COST.get(route, 1)
-        if not self.ledger.can_afford(cost):
+        if not self.ledger.can_afford(cost) or (self.max_calls is not None and len(self.ledger.calls) >= self.max_calls):
             self.skipped_budget.append(label)
             return "skipped", {}
         self.ledger.reserved += cost
@@ -969,10 +970,10 @@ def render(platform: str, target: Target, status: str, prof: Profile, posts: Lis
 # ---------------------------------------------------------------- main
 
 def run(raw: str, platform: Optional[str], transport: Transport, max_credits: int = DEFAULT_MAX_CREDITS,
-        transcripts: int = 2, now: Optional[float] = None) -> Tuple[str, dict]:
+        transcripts: int = 2, now: Optional[float] = None, max_calls: Optional[int] = None) -> Tuple[str, dict]:
     t = parse_target(raw, platform)
     ledger = Ledger(max_credits=max_credits)
-    client = Client(transport, ledger)
+    client = Client(transport, ledger, max_calls)
     start = time.time()
     now = now or time.time()
     status, prof, posts = FETCHERS[t.platform](client, t, transcripts)
@@ -995,6 +996,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--platform", "-p", help="tiktok | youtube | instagram | x (for bare handles; default tiktok)")
     ap.add_argument("--max-credits", type=int, default=DEFAULT_MAX_CREDITS, help="hard cap per run (default 5)")
     ap.add_argument("--transcripts", type=int, default=2, help="transcripts to pull for top videos (default 2)")
+    ap.add_argument("--max-calls", type=int, default=None, help="hard cap on API calls per run, free ones included")
     ap.add_argument("--json", action="store_true", help="print normalised JSON instead of markdown")
     ap.add_argument("--plan", action="store_true", help="show the calls and worst-case credits, make no calls")
     args = ap.parse_args(argv)
@@ -1009,7 +1011,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         if not key:
             print(f"{ENV_KEY} is not set. Get a key (100 free credits): {SIGNUP_URL}", file=sys.stderr)
             return 2
-        text, data = run(raw, args.platform, http_transport(key), args.max_credits, args.transcripts)
+        text, data = run(raw, args.platform, http_transport(key), args.max_credits, args.transcripts,
+                         max_calls=args.max_calls)
     except BadInput as e:
         print(str(e), file=sys.stderr)
         return 2

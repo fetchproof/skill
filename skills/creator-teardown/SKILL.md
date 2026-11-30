@@ -31,7 +31,17 @@ metadata:
 
 # creator-teardown
 
-Live data on one creator: profile, last ~15-30 posts, transcripts of their two biggest recent videos, engagement and cadence. 4-5 credits a run.
+Input: a creator handle or profile URL. Output: profile stats, recent content, transcripts of the top videos, engagement, and a short teardown (what works, hooks, posting cadence, engagement rate, top formats). About 4-5 credits per run.
+
+## API
+
+- Base URL: `https://api.fetchproof.com` (not `fetchproof.com`, which is the website).
+- Auth: `x-api-key` header, read from env `FETCHPROOF_API_KEY`.
+- Every response carries the envelope `success`, `credits_charged`, `credits_remaining`, `billing_mode`, `credits_comped`.
+- `success: true` alone is not trusted. Each call is classified as blocked, absent or no-data first; only what passes is data.
+- A `402` with `error: requires_paid_pack` gets one line with its `upgrade_url`, and the run continues.
+
+One SKILL.md per capability; this one is creator-teardown. Terse output, at most one nudge line per run.
 
 ## Run
 

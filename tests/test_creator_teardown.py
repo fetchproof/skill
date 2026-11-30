@@ -162,7 +162,8 @@ class TestPaidGate(unittest.TestCase):
                                   "errorStatus", "message", "upgrade_url"})
         self.assertEqual(b["error"], "requires_paid_pack")
         self.assertEqual(b["upgrade_url"], "https://fetchproof.com/pricing")
-        self.assertIsNone(b["credits_remaining"])  # owner mode; a paid-key balance is tested below
+        self.assertEqual(b["credits_remaining"], 100)  # live capture from a fresh 100-credit account
+        self.assertEqual(b["credits_charged"], 0)
 
     def test_gate_with_known_balance_counts_balance_but_prints_one_line(self):
         routes = tiktok_routes(remaining=12)
@@ -293,6 +294,14 @@ class TestBudget(unittest.TestCase):
         text, data = ct.run("@MrBeast", "youtube", tr, now=NOW)
         self.assertEqual(sorted(r for r, _ in tr.calls), sorted(ct.PLAN["youtube"]))
         self.assertEqual(data["credits"]["used"], 5)
+
+    def test_max_calls_caps_free_retries(self):
+        routes = tiktok_routes()
+        routes["/v1/tiktok/video/transcript"] = (200, {"success": True, "credits_charged": 0, "transcript": ""})
+        tr = FakeTransport(routes)
+        text, data = ct.run("@khaby.lame", None, tr, max_calls=4, now=NOW)
+        self.assertEqual(len(tr.calls), 4)
+        self.assertIn("skipped (budget)", text)
 
     def test_cap_drops_optional_calls(self):
         tr = FakeTransport(youtube_routes())

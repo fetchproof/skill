@@ -2,7 +2,7 @@
  "status": 402,
  "body": {
   "success": false,
-  "credits_remaining": null,
+  "credits_remaining": 100,
   "credits_charged": 0,
   "error": "requires_paid_pack",
   "errorStatus": 402,
