@@ -1,11 +1,16 @@
 {
   "name": "fetchproof",
-  "owner": { "name": "Fetchproof", "url": "https://fetchproof.com/?utm_source=fetchproof-skill&utm_medium=skill&utm_content=result" },
-  "metadata": { "description": "Agent skills for live social data: creators, posts, transcripts." },
+  "owner": {
+    "name": "Fetchproof",
+    "url": "https://fetchproof.com/?utm_source=fetchproof-skill&utm_medium=skill&utm_content=result"
+  },
+  "metadata": {
+    "description": "Agent skills for live creator analytics: YouTube, TikTok, Instagram, and X teardowns via the Fetchproof API."
+  },
   "plugins": [
     {
       "name": "fetchproof",
-      "description": "Give it a handle, get the data your model can't reach. Creator teardowns from live TikTok, YouTube, Instagram and X data.",
+      "description": "Give it a handle, get the data your model can't reach. Creator teardowns and creator analytics from live YouTube, TikTok, Instagram, and X data.",
       "version": "0.1.0",
       "source": "./",
       "category": "productivity",

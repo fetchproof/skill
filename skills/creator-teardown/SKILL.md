@@ -1,7 +1,7 @@
 ---
 name: creator-teardown
 version: "0.1.0"
-description: "Tear down any TikTok, YouTube, Instagram or X creator from a handle or profile URL: profile stats, recent posts, spoken hooks from their top videos, engagement rate, posting cadence and best formats. Use when the user asks what works for a creator, how a creator grows, or for a competitor or influencer breakdown."
+description: "Creator teardown and creator analytics for any YouTube, TikTok, Instagram, or X handle or profile URL: profile stats, recent posts, video transcripts and spoken hooks, engagement rate, posting cadence, and best formats. Use when the user asks what works for a creator, how a creator grows, for a competitor or influencer breakdown, or for YouTube, TikTok, or Instagram analytics."
 argument-hint: 'creator-teardown @khaby.lame | creator-teardown https://www.youtube.com/@MrBeast | creator-teardown @nike --platform instagram'
 allowed-tools: Bash, Read
 primaryEnv: FETCHPROOF_API_KEY
@@ -27,6 +27,8 @@ metadata:
       - instagram
       - social-media
       - research
+      - creator-analytics
+      - transcripts
 ---
 
 # creator-teardown
