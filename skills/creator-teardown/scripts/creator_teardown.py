@@ -890,6 +890,24 @@ def credits_line(ledger: Ledger, elapsed: Optional[float] = None) -> str:
     return " · ".join(parts)
 
 
+OPTIONAL_COLUMNS = (("Likes", lambda p: p.likes, fmt_num), ("Comments", lambda p: p.comments, fmt_num),
+                    ("ER", lambda p: p.engagement(), fmt_pct))
+
+
+def posts_table(top: List[Post], now: float) -> List[str]:
+    """Post, Age, Views and Length always show. A metric column is dropped when more than half its rows are empty."""
+    cols = [c for c in OPTIONAL_COLUMNS if sum(c[1](p) is not None for p in top) * 2 >= len(top)]
+    head = ["#", "Post", "Age", "Views"] + [c[0] for c in cols] + ["Length"]
+    out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for i, p in enumerate(top, 1):
+        age = p.days_ago(now)
+        title = _first_words(p.text, 10).replace("|", "/") or p.id
+        row = [str(i), f"[{title}]({p.url})", f"{age:.0f}d" if age is not None else "—", fmt_num(p.views)]
+        row += [c[2](c[1](p)) for c in cols] + [fmt_dur(p.duration_s)]
+        out.append("| " + " | ".join(row) + " |")
+    return out
+
+
 def render(platform: str, target: Target, status: str, prof: Profile, posts: List[Post], a: dict,
            client: Client, elapsed: float, now: float) -> str:
     L: List[str] = []
@@ -949,13 +967,7 @@ def render(platform: str, target: Target, status: str, prof: Profile, posts: Lis
 
     if a.get("top"):
         L.append("## Top recent posts")
-        L.append("| # | Post | Age | Views | Likes | Comments | ER | Length |")
-        L.append("|---|---|---|---|---|---|---|---|")
-        for i, p in enumerate(a["top"], 1):
-            age = p.days_ago(now)
-            title = _first_words(p.text, 10).replace("|", "/") or p.id
-            L.append(f"| {i} | [{title}]({p.url}) | {f'{age:.0f}d' if age is not None else '—'} | {fmt_num(p.views)} | "
-                     f"{fmt_num(p.likes)} | {fmt_num(p.comments)} | {fmt_pct(p.engagement())} | {fmt_dur(p.duration_s)} |")
+        L.extend(posts_table(a["top"], now))
         L.append("")
 
     hooked = sorted((p for p in posts if p.transcript), key=lambda p: p.views or 0, reverse=True)

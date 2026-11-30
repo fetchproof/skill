@@ -385,6 +385,31 @@ class TestOutputFormat(unittest.TestCase):
         self.assertEqual(lines[-1], "Data from Fetchproof: https://fetchproof.com/?utm_source=fetchproof-skill"
                                     "&utm_medium=skill&utm_content=result")
 
+    def test_mostly_empty_metric_columns_are_dropped(self):
+        top = [ct.Post(id=str(i), url="u", text=f"t{i}", views=100 * (5 - i), duration_s=60, ts=NOW - 86400)
+               for i in range(5)]
+        top[0].likes = 10  # 1 of 5 rows has likes, none has comments: drop Likes, Comments and ER
+        lines = ct.posts_table(top, NOW)
+        self.assertEqual(lines[0], "| # | Post | Age | Views | Length |")
+        self.assertEqual(lines[1], "|---|---|---|---|---|")
+        self.assertEqual(len(lines), 7)
+        self.assertTrue(all(ln.count("|") == 6 for ln in lines))
+
+    def test_filled_metric_columns_stay(self):
+        top = [ct.Post(id=str(i), url="u", text="t", views=1000, likes=50, comments=5 if i < 3 else None,
+                       duration_s=30, ts=NOW) for i in range(5)]
+        self.assertEqual(ct.posts_table(top, NOW)[0], "| # | Post | Age | Views | Likes | Comments | ER | Length |")
+        top[2].comments = None  # now 2 of 5 have comments: more than half empty
+        self.assertEqual(ct.posts_table(top, NOW)[0], "| # | Post | Age | Views | Likes | ER | Length |")
+
+    def test_youtube_run_without_likes_has_no_empty_columns(self):
+        routes = youtube_routes()
+        routes["/v1/youtube/video"] = (404, {"success": True, "credits_charged": 0, "error": "not_found"})
+        text, _ = ct.run("@MrBeast", "youtube", FakeTransport(routes), now=NOW)
+        self.assertIn("| # | Post | Age | Views | Length |", text)
+        self.assertNotIn("Likes", text)
+        self.assertNotIn("paid pack", text.split("## Top recent posts")[1].split("##")[0])
+
     def test_absent_header(self):
         tr = FakeTransport({"/v1/tiktok/profile": (404, {"success": True, "credits_charged": 1,
                                                           "credits_remaining": 99, "error": "not_found"})})

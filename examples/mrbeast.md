@@ -8,13 +8,13 @@ MrBeast · 529M subscribers · https://www.youtube.com/@MrBeast
 - Formats: extra-long (20m+) ×24 (149.5M median views), long (8-20m) ×5 (132M median views), mid (1-8m) ×1 (78M median views)
 
 ## Top recent posts
-| # | Post | Age | Views | Likes | Comments | ER | Length |
-|---|---|---|---|---|---|---|---|
-| 1 | [Eat Everything In A Grocery Store, Win $1,000,000](https://www.youtube.com/watch?v=plN7JMbadRg) | 59d | 368.8M | 4.7M | — | 1.3% | 57:59 |
-| 2 | [I Saved 1,000 Animals From Dying](https://www.youtube.com/watch?v=Oo9EbArcQ1c) | 365d | 257M | — | — | — | 17:36 |
-| 3 | [Survive 30 Days Trapped In The Sky, Win $250,000](https://www.youtube.com/watch?v=ZFoNBxpXen4) | 334d | 246M | — | — | — | 34:39 |
-| 4 | [$1 vs $1,000,000,000 Futuristic Tech!](https://www.youtube.com/watch?v=pAnGwRiQ4-4) | 304d | 240M | — | — | — | 20:33 |
-| 5 | [100 Kids Vs World's Strongest Man!](https://www.youtube.com/watch?v=oBXSvS2QKxU) | 365d | 216M | — | — | — | 26:57 |
+| # | Post | Age | Views | Length |
+|---|---|---|---|---|
+| 1 | [Eat Everything In A Grocery Store, Win $1,000,000](https://www.youtube.com/watch?v=plN7JMbadRg) | 59d | 368.8M | 57:59 |
+| 2 | [I Saved 1,000 Animals From Dying](https://www.youtube.com/watch?v=Oo9EbArcQ1c) | 365d | 257M | 17:36 |
+| 3 | [Survive 30 Days Trapped In The Sky, Win $250,000](https://www.youtube.com/watch?v=ZFoNBxpXen4) | 334d | 246M | 34:39 |
+| 4 | [$1 vs $1,000,000,000 Futuristic Tech!](https://www.youtube.com/watch?v=pAnGwRiQ4-4) | 304d | 240M | 20:33 |
+| 5 | [100 Kids Vs World's Strongest Man!](https://www.youtube.com/watch?v=oBXSvS2QKxU) | 365d | 216M | 26:57 |
 
 ## What works
 - Top post did 2.5x the median (368.8M vs 146M views): "Eat Everything In A Grocery Store, Win $1,000,000"

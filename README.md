@@ -10,7 +10,7 @@ New accounts get 100 free credits at signup, plus 100 more for saying how you fo
 
 ![Real creator-teardown run on YouTube @MrBeast from a new 100-credit account: 529M subscribers, 146M median views, charged 3 credits, 97 remaining](examples/teardown-mrbeast.png)
 
-Real run, `creator-teardown https://www.youtube.com/@MrBeast`, 30 Nov 2026 at 3:44 PM CT, installed with `npx skills add fetchproof/skill` on a new 100-credit account: 4 calls, charged 3, 97 remaining. YouTube walled the transcript calls for this free account (402 requires_paid_pack, not charged), so the run says so in one line and keeps going. Unedited output: [examples/mrbeast.md](examples/mrbeast.md).
+Real run, `creator-teardown https://www.youtube.com/@MrBeast`, 30 Nov 2026 at 3:44 PM CT, installed with `npx skills add fetchproof/skill` on a new 100-credit account: 4 calls, charged 3, 97 remaining. YouTube walled the transcript calls for this free account (402 requires_paid_pack, not charged), so the run says so in one line and keeps going. Output: [examples/mrbeast.md](examples/mrbeast.md) (the table's mostly-empty Likes, Comments and ER columns are dropped, as the script now does; nothing else changed).
 
 And a TikTok-only creator: `creator-teardown @khaby.lame` → [examples/khaby-lame.md](examples/khaby-lame.md) (real run, same day, new account; header and credits line reformatted to the current output, numbers unchanged).
 
