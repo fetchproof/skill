@@ -1,0 +1,11 @@
+{
+  "name": "fetchproof",
+  "version": "0.1.0",
+  "description": "Give it a handle, get the data your model can't reach. Creator teardowns from live TikTok, YouTube, Instagram and X data.",
+  "author": { "name": "Fetchproof", "url": "https://github.com/fetchproof" },
+  "homepage": "https://github.com/fetchproof/skill",
+  "repository": "https://github.com/fetchproof/skill",
+  "license": "MIT",
+  "keywords": ["creators", "tiktok", "youtube", "instagram", "social media", "research", "transcripts"],
+  "skills": "./skills/"
+}
