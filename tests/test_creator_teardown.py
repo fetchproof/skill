@@ -205,7 +205,7 @@ class TestPaidGate(unittest.TestCase):
         self.assertEqual(data["status"], ct.DATA)
         self.assertEqual(text.count("This source needs a paid pack"), 1)
         self.assertEqual(sum(1 for r, _ in tr.calls if r == "/v1/youtube/video/transcript"), 1)
-        self.assertIn("## Top recent posts", text)
+        self.assertIn("## Top ", text)
         self.assertNotIn("Data from Fetchproof", text)  # one nudge per run: the gate line was it
         self.assertNotIn("left, about", text)
         self.assertIn("utm_content=paidgate", data["paid_gate"])
@@ -408,7 +408,36 @@ class TestOutputFormat(unittest.TestCase):
         text, _ = ct.run("@MrBeast", "youtube", FakeTransport(routes), now=NOW)
         self.assertIn("| # | Post | Age | Views | Length |", text)
         self.assertNotIn("Likes", text)
-        self.assertNotIn("paid pack", text.split("## Top recent posts")[1].split("##")[0])
+        self.assertNotIn("paid pack", text.split("## Top ")[1].split("##")[0])
+
+    def test_table_has_ten_rows_and_states_its_denominator(self):
+        posts = [ct.Post(id=str(i), url="u", text=f"Win ${i} vs {i}" if i < 6 else f"post {i}",
+                         views=1000 * (31 - i), duration_s=600, ts=NOW - i * 86400) for i in range(30)]
+        a = ct.analyze("youtube", ct.Profile(followers=10 ** 6), posts, NOW)
+        self.assertEqual(len(a["top"]), 10)
+        self.assertEqual(len(ct.posts_table(a["top"], NOW)), 12)
+        for w in a["works"]:
+            self.assertRegex(w, r"of the last 30 posts|over the last 30 posts|Of the last 30 posts", w)
+        self.assertTrue(any("the 15 most-viewed titles" in w and "of 15" in w for w in a["works"]))
+
+    def test_rendered_table_heading(self):
+        text, _ = ct.run("@khaby.lame", None, FakeTransport(tiktok_routes()), now=NOW)
+        self.assertIn("## Top 8 of the last 8 posts, by views", text)
+        text, _ = ct.run("@khaby.lame", None, FakeTransport(tiktok_routes()), now=NOW, rows=3)
+        self.assertIn("## Top 3 of the last 8 posts, by views", text)
+
+    def test_save_raw_and_replay_round_trip(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "calls.jsonl")
+            live_text, live = ct.run("@khaby.lame", None, ct.recording_transport(FakeTransport(tiktok_routes()), path), now=NOW)
+            with open(path, encoding="utf-8") as f:
+                raw = f.read()
+            self.assertNotIn("x-api-key", raw)
+            text, data = ct.run("@khaby.lame", None, ct.replay_transport(path), now=NOW)
+            strip = lambda t: "\n".join(ln for ln in t.splitlines() if not ln.startswith("Credits:"))
+            self.assertEqual(strip(text), strip(live_text))
+            self.assertEqual(data["credits"]["charged"], live["credits"]["charged"])
 
     def test_absent_header(self):
         tr = FakeTransport({"/v1/tiktok/profile": (404, {"success": True, "credits_charged": 1,
@@ -436,7 +465,7 @@ class TestTeardown(unittest.TestCase):
 
     def test_sections(self):
         text, _ = ct.run("@khaby.lame", None, FakeTransport(tiktok_routes()), now=NOW)
-        for h in ("## Numbers", "Cadence:", "Engagement rate:", "Formats:", "## Top recent posts", "## What works"):
+        for h in ("## Numbers", "Cadence:", "Engagement rate:", "Formats:", "## Top ", "## What works"):
             self.assertIn(h, text)
 
     def test_engagement_rate(self):

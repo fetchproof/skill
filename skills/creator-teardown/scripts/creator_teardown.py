@@ -327,6 +327,33 @@ def http_transport(api_key: str, timeout: float = 90.0) -> Transport:
     return call
 
 
+def recording_transport(inner: Transport, path: str) -> Transport:
+    """Append each call as one JSON line: route, params, status, body. Headers (and so the key) are never written."""
+    def call(route: str, params: Dict[str, str]) -> Tuple[int, dict]:
+        status, body = inner(route, params)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"route": route, "params": params, "status": status, "body": body}) + "\n")
+        return status, body
+    return call
+
+
+def replay_transport(path: str) -> Transport:
+    """Serve calls from a --save-raw file, in order per route+params. Unknown calls get a network error (free)."""
+    table: Dict[str, List[Tuple[int, dict]]] = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                r = json.loads(line)
+                table.setdefault(json.dumps([r["route"], r["params"]], sort_keys=True), []).append((r["status"], r["body"]))
+
+    def call(route: str, params: Dict[str, str]) -> Tuple[int, dict]:
+        q = table.get(json.dumps([route, params], sort_keys=True))
+        if not q:
+            return 599, {"success": False, "error": "not_in_replay"}
+        return q.pop(0) if len(q) > 1 else q[0]
+    return call
+
+
 class Client:
     def __init__(self, transport: Transport, ledger: Ledger, max_calls: Optional[int] = None):
         self.transport = transport
@@ -811,7 +838,7 @@ def title_traits(text: str) -> List[str]:
     return out
 
 
-def analyze(platform: str, prof: Profile, posts: List[Post], now: float) -> dict:
+def analyze(platform: str, prof: Profile, posts: List[Post], now: float, rows: int = 10) -> dict:
     a: Dict[str, object] = {}
     mark_pinned(posts, now)
     views = [p.views for p in posts if p.views]
@@ -838,20 +865,24 @@ def analyze(platform: str, prof: Profile, posts: List[Post], now: float) -> dict
                     for b, _ in counts.most_common()]  # median only when most posts in the bucket have views
     a["hashtags"] = hashtags(posts)
     ranked = sorted([p for p in posts if p.views], key=lambda p: p.views, reverse=True)
-    a["top"] = ranked[:5] if ranked else sorted(posts, key=lambda p: p.likes or 0, reverse=True)[:5]
+    a["top"] = ranked[:rows] if ranked else sorted(posts, key=lambda p: p.likes or 0, reverse=True)[:rows]
+    n_all = len(posts)
+    a["n_ranked"] = len(ranked)
     works: List[str] = []
     if ranked and a["median_views"]:
         best = ranked[0]
         mult = best.views / a["median_views"]
         if mult >= 1.3:
-            works.append(f"Top post did {mult:.1f}x the median ({fmt_num(best.views)} vs {fmt_num(a['median_views'])} views): \"{_first_words(best.text, 12)}\"")
+            works.append(f"Top post did {mult:.1f}x the median of the last {len(views)} posts "
+                         f"({fmt_num(best.views)} vs {fmt_num(a['median_views'])} views): \"{_first_words(best.text, 12)}\"")
     fmts = [f for f in a["formats"] if f[2] is not None and f[1] >= 2]
     if len(fmts) >= 2:
         fmts.sort(key=lambda f: f[2], reverse=True)
-        works.append(f"Best format: {fmts[0][0]} at {fmt_num(fmts[0][2])} median views vs {fmt_num(fmts[-1][2])} for {fmts[-1][0]}.")
+        works.append(f"Best format over the last {n_all} posts: {fmts[0][0]} at {fmt_num(fmts[0][2])} median views "
+                     f"({fmts[0][1]} posts) vs {fmt_num(fmts[-1][2])} for {fmts[-1][0]} ({fmts[-1][1]} posts).")
     elif counts:
         top_fmt, n = counts.most_common(1)[0]
-        works.append(f"Format mix: {n} of {len(posts)} recent posts are {top_fmt}.")
+        works.append(f"Format mix: {n} of the last {len(posts)} posts are {top_fmt}.")
     if len(ranked) >= 4:
         half = len(ranked) // 2
         upper, lower = ranked[:half], ranked[-half:]
@@ -859,7 +890,9 @@ def analyze(platform: str, prof: Profile, posts: List[Post], now: float) -> dict
             u = sum(trait in title_traits(p.text) for p in upper)
             low = sum(trait in title_traits(p.text) for p in lower)
             if u >= 2 and u > low:
-                works.append(f"Top-half {'titles' if platform == 'youtube' else 'captions'} lean on a {trait} ({u}/{half} vs {low}/{half} in the bottom half).")
+                kind = "titles" if platform == "youtube" else "captions"
+                works.append(f"Of the last {len(ranked)} posts, the {half} most-viewed {kind} use a {trait} more often: "
+                             f"{u} of {half}, vs {low} of the {half} least-viewed.")
                 break
     a["works"] = works
     return a
@@ -948,7 +981,7 @@ def render(platform: str, target: Target, status: str, prof: Profile, posts: Lis
                  f"{gap}last post {cad['last_days']:.0f}d ago")
     if a.get("median_views"):
         vpf = f" ({fmt_pct(a['views_per_follower'])} of followers)" if a.get("views_per_follower") else ""
-        L.append(f"- Median views: {fmt_num(a['median_views'])}{vpf}")
+        L.append(f"- Median views: {fmt_num(a['median_views'])} over the last {sum(1 for p in posts if p.views)} posts{vpf}")
     if a.get("median_er") is not None:
         parts = ["likes"] + [k for k in ("comments", "shares") if any(getattr(p, k) for p in posts)]
         basis = f"({'+'.join(parts)})/{'views' if a['er_basis'] == 'views' else 'followers'}"
@@ -966,7 +999,7 @@ def render(platform: str, target: Target, status: str, prof: Profile, posts: Lis
     L.append("")
 
     if a.get("top"):
-        L.append("## Top recent posts")
+        L.append(f"## Top {len(a['top'])} of the last {len(posts)} posts, by views")
         L.extend(posts_table(a["top"], now))
         L.append("")
 
@@ -1000,14 +1033,15 @@ def render(platform: str, target: Target, status: str, prof: Profile, posts: Lis
 # ---------------------------------------------------------------- main
 
 def run(raw: str, platform: Optional[str], transport: Transport, max_credits: int = DEFAULT_MAX_CREDITS,
-        transcripts: int = 2, now: Optional[float] = None, max_calls: Optional[int] = None) -> Tuple[str, dict]:
+        transcripts: int = 2, now: Optional[float] = None, max_calls: Optional[int] = None,
+        rows: int = 10) -> Tuple[str, dict]:
     t = parse_target(raw, platform)
     ledger = Ledger(max_credits=max_credits)
     client = Client(transport, ledger, max_calls)
     start = time.time()
     now = now or time.time()
     status, prof, posts = FETCHERS[t.platform](client, t, transcripts)
-    a = analyze(t.platform, prof, posts, now) if status == DATA else {}
+    a = analyze(t.platform, prof, posts, now, rows) if status == DATA else {}
     text = render(t.platform, t, status, prof, posts, a, client, time.time() - start, now)
     data = {
         "platform": t.platform, "handle": prof.handle or t.label, "status": status,
@@ -1027,6 +1061,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--max-credits", type=int, default=DEFAULT_MAX_CREDITS, help="hard cap per run (default 5)")
     ap.add_argument("--transcripts", type=int, default=2, help="transcripts to pull for top videos (default 2)")
     ap.add_argument("--max-calls", type=int, default=None, help="hard cap on API calls per run, free ones included")
+    ap.add_argument("--rows", type=int, default=10, help="rows in the posts table (default 10)")
+    ap.add_argument("--save-raw", metavar="FILE", help="append every call (route, params, status, body; never the key) to a JSONL file")
+    ap.add_argument("--replay", metavar="FILE", help="re-render from a --save-raw file; no calls, no credits")
     ap.add_argument("--json", action="store_true", help="print normalised JSON instead of markdown")
     ap.add_argument("--plan", action="store_true", help="show the calls and worst-case credits, make no calls")
     args = ap.parse_args(argv)
@@ -1037,12 +1074,18 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"{PLATFORM_NAMES[t.platform]} {t.label}: up to {planned_cost(t.platform)} credits "
                   f"({', '.join(PLAN[t.platform])}). Cap: {args.max_credits}.")
             return 0
-        key = os.environ.get(ENV_KEY, "").strip()
-        if not key:
-            print(f"{ENV_KEY} is not set. Get a key (100 free credits): {SIGNUP_URL}", file=sys.stderr)
-            return 2
-        text, data = run(raw, args.platform, http_transport(key), args.max_credits, args.transcripts,
-                         max_calls=args.max_calls)
+        if args.replay:
+            transport = replay_transport(args.replay)
+        else:
+            key = os.environ.get(ENV_KEY, "").strip()
+            if not key:
+                print(f"{ENV_KEY} is not set. Get a key (100 free credits): {SIGNUP_URL}", file=sys.stderr)
+                return 2
+            transport = http_transport(key)
+            if args.save_raw:
+                transport = recording_transport(transport, args.save_raw)
+        text, data = run(raw, args.platform, transport, args.max_credits, args.transcripts,
+                         max_calls=args.max_calls, rows=args.rows)
     except BadInput as e:
         print(str(e), file=sys.stderr)
         return 2
