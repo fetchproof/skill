@@ -1,0 +1,11 @@
+{
+ "status": 402,
+ "body": {
+  "success": false,
+  "credits_remaining": 0,
+  "credits_charged": 0,
+  "error": "insufficient_credits",
+  "errorStatus": 402,
+  "message": "No credits remaining"
+ }
+}

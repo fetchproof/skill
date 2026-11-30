@@ -1,0 +1,34 @@
+{
+ "status": 200,
+ "body": {
+  "success": true,
+  "credits_remaining": null,
+  "credits_charged": 0,
+  "billing_mode": "owner",
+  "credits_comped": 1,
+  "user": {
+   "uniqueId": "khaby.lame",
+   "nickname": "Khabane lame",
+   "verified": true,
+   "signature": "Se vuoi ridere sei nel posto giusto😎 If u wanna laugh u r in the right place😎"
+  },
+  "stats": {
+   "followerCount": 162900000,
+   "followingCount": 82,
+   "heart": 2700000000,
+   "heartCount": -1596938322,
+   "videoCount": 1361,
+   "diggCount": 0,
+   "friendCount": 77
+  },
+  "statsV2": {
+   "followerCount": "162874921",
+   "followingCount": "82",
+   "heart": "2698028974",
+   "heartCount": "2698028974",
+   "videoCount": "1361",
+   "diggCount": "0",
+   "friendCount": "77"
+  }
+ }
+}

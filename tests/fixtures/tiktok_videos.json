@@ -1,0 +1,156 @@
+{
+ "status": 200,
+ "body": {
+  "success": true,
+  "credits_remaining": null,
+  "credits_charged": 0,
+  "billing_mode": "owner",
+  "credits_comped": 1,
+  "aweme_list": [
+   {
+    "aweme_id": "7709194461913419038",
+    "desc": "Coach, I’ll be right back… trust me 👀    #learnfromkhaby #comedy #imnotcomingback ",
+    "create_time": 1794936733,
+    "url": "https://www.tiktok.com/@khaby.lame/video/7709194461913419038",
+    "statistics": {
+     "aweme_id": "7709194461913419038",
+     "digg_count": 240900,
+     "comment_count": 5102,
+     "play_count": 2700000,
+     "share_count": 3662,
+     "collect_count": 11756,
+     "repost_count": 0
+    },
+    "video": {
+     "duration": 27000
+    }
+   },
+   {
+    "aweme_id": "7704740944427388191",
+    "desc": "Proud to represent Senegal as an Ambassador for the Dakar 2026 Youth Olympic Games. 🇸🇳 Watching young athletes chase their dreams on African soil for the first time is an honor I’ll never forget. ❤️🌍#dakar2026 ",
+    "create_time": 1793899806,
+    "url": "https://www.tiktok.com/@khaby.lame/video/7704740944427388191",
+    "statistics": {
+     "aweme_id": "7704740944427388191",
+     "digg_count": 171700,
+     "comment_count": 4548,
+     "play_count": 2700000,
+     "share_count": 1410,
+     "collect_count": 10334,
+     "repost_count": 0
+    },
+    "video": {
+     "duration": 26000
+    }
+   },
+   {
+    "aweme_id": "7697307919943060767",
+    "desc": "I guess is time to retire #learnfromkhaby #comedy 🥊",
+    "create_time": 1792169181,
+    "url": "https://www.tiktok.com/@khaby.lame/video/7697307919943060767",
+    "statistics": {
+     "aweme_id": "7697307919943060767",
+     "digg_count": 773100,
+     "comment_count": 15200,
+     "play_count": 13200000,
+     "share_count": 93600,
+     "collect_count": 37428,
+     "repost_count": 0
+    },
+    "video": {
+     "duration": 9000
+    }
+   },
+   {
+    "aweme_id": "7694335322922044703",
+    "desc": "Was the ball out, or was it just my imagination? 🤨#learnfromkhaby #comedy ",
+    "create_time": 1791477076,
+    "url": "https://www.tiktok.com/@khaby.lame/video/7694335322922044703",
+    "statistics": {
+     "aweme_id": "7694335322922044703",
+     "digg_count": 3100000,
+     "comment_count": 36000,
+     "play_count": 29100000,
+     "share_count": 90500,
+     "collect_count": 171587,
+     "repost_count": 0
+    },
+    "video": {
+     "duration": 30000
+    }
+   },
+   {
+    "aweme_id": "7691740195418377502",
+    "desc": "Just give me 5 more minutes 😭#learnfromkhaby #comedy ",
+    "create_time": 1790872854,
+    "url": "https://www.tiktok.com/@khaby.lame/video/7691740195418377502",
+    "statistics": {
+     "aweme_id": "7691740195418377502",
+     "digg_count": 984500,
+     "comment_count": 13500,
+     "play_count": 10600000,
+     "share_count": 62700,
+     "collect_count": 50499,
+     "repost_count": 0
+    },
+    "video": {
+     "duration": 34000
+    }
+   },
+   {
+    "aweme_id": "7689510970292489502",
+    "desc": "Ye… I’m gonna mind my business #learnfromkhaby #comedy ",
+    "create_time": 1790353818,
+    "url": "https://www.tiktok.com/@khaby.lame/video/7689510970292489502",
+    "statistics": {
+     "aweme_id": "7689510970292489502",
+     "digg_count": 1900000,
+     "comment_count": 31400,
+     "play_count": 15800000,
+     "share_count": 107000,
+     "collect_count": 101643,
+     "repost_count": 0
+    },
+    "video": {
+     "duration": 26000
+    }
+   },
+   {
+    "aweme_id": "7688786985896381727",
+    "desc": "Landing in a new country without worrying about WiFi? It’s so simple with @Holafly | eSIM holafly🤲🏿 🌍 📶  #Holafly   ",
+    "create_time": 1790185245,
+    "url": "https://www.tiktok.com/@khaby.lame/video/7688786985896381727",
+    "statistics": {
+     "aweme_id": "7688786985896381727",
+     "digg_count": 518300,
+     "comment_count": 8543,
+     "play_count": 9100000,
+     "share_count": 3098,
+     "collect_count": 29990,
+     "repost_count": 0
+    },
+    "video": {
+     "duration": 23000
+    }
+   },
+   {
+    "aweme_id": "7688400123809893662",
+    "desc": "Yeah… I’m never taking these glasses off again.👓🔨#learnfromkhaby #comedy ",
+    "create_time": 1790095189,
+    "url": "https://www.tiktok.com/@khaby.lame/video/7688400123809893662",
+    "statistics": {
+     "aweme_id": "7688400123809893662",
+     "digg_count": 425700,
+     "comment_count": 9540,
+     "play_count": 4600000,
+     "share_count": 3950,
+     "collect_count": 21910,
+     "repost_count": 0
+    },
+    "video": {
+     "duration": 36000
+    }
+   }
+  ]
+ }
+}

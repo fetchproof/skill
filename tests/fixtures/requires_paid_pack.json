@@ -1,0 +1,12 @@
+{
+ "status": 402,
+ "body": {
+  "success": false,
+  "credits_remaining": null,
+  "credits_charged": 0,
+  "error": "requires_paid_pack",
+  "errorStatus": 402,
+  "message": "The site blocked our direct request, and the fallback network is available after your first credit pack purchase. You were not charged.",
+  "upgrade_url": "https://fetchproof.com/pricing"
+ }
+}

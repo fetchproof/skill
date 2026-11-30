@@ -1,0 +1,8 @@
+interface:
+  display_name: "Creator Teardown"
+  short_description: "Stats, hooks, engagement and cadence for any TikTok, YouTube, Instagram or X creator."
+  default_prompt: "Tear down this creator: what works for them, their hooks, posting cadence, engagement rate and top formats."
+  brand_color: "#111111"
+
+policy:
+  allow_implicit_invocation: true

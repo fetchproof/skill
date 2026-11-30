@@ -1,0 +1,84 @@
+{
+ "status": 200,
+ "body": {
+  "success": true,
+  "credits_remaining": null,
+  "credits_charged": 0,
+  "billing_mode": "owner",
+  "credits_comped": 1,
+  "videos": [
+   {
+    "type": "video",
+    "id": "6C-xmYnZ_Rc",
+    "url": "https://www.youtube.com/watch?v=6C-xmYnZ_Rc",
+    "title": "Drive Around Earth In Lamborghini, Keep It!",
+    "viewCountInt": 78000000,
+    "publishedTimeText": "2d ago",
+    "lengthSeconds": 2980
+   },
+   {
+    "type": "video",
+    "id": "q6fgVVmdpgY",
+    "url": "https://www.youtube.com/watch?v=q6fgVVmdpgY",
+    "title": "$250,000 Hunger Games In Real Life",
+    "viewCountInt": 111000000,
+    "publishedTimeText": "2w ago",
+    "lengthSeconds": 2038
+   },
+   {
+    "type": "video",
+    "id": "_c2e1NcI3Sc",
+    "url": "https://www.youtube.com/watch?v=_c2e1NcI3Sc",
+    "title": "Beat Professional Athlete, Win $100,000",
+    "viewCountInt": 107000000,
+    "publishedTimeText": "1mo ago",
+    "lengthSeconds": 1348
+   },
+   {
+    "type": "video",
+    "id": "RE3_PGwDwhw",
+    "url": "https://www.youtube.com/watch?v=RE3_PGwDwhw",
+    "title": "Lose 150 Lbs Together, Win $250,000",
+    "viewCountInt": 206000000,
+    "publishedTimeText": "1mo ago",
+    "lengthSeconds": 2597
+   },
+   {
+    "type": "video",
+    "id": "plN7JMbadRg",
+    "url": "https://www.youtube.com/watch?v=plN7JMbadRg",
+    "title": "Eat Everything In A Grocery Store, Win $1,000,000",
+    "viewCountInt": 368000000,
+    "publishedTimeText": "1mo ago",
+    "lengthSeconds": 3479
+   },
+   {
+    "type": "video",
+    "id": "v9QtM6qnG50",
+    "url": "https://www.youtube.com/watch?v=v9QtM6qnG50",
+    "title": "I Built A City To Save Kids From Illegal Labor",
+    "viewCountInt": 132000000,
+    "publishedTimeText": "2mo ago",
+    "lengthSeconds": 1143
+   },
+   {
+    "type": "video",
+    "id": "gTKS8SAwUzE",
+    "url": "https://www.youtube.com/watch?v=gTKS8SAwUzE",
+    "title": "I Survived The Most Extreme Places On Earth",
+    "viewCountInt": 152000000,
+    "publishedTimeText": "2mo ago",
+    "lengthSeconds": 1408
+   },
+   {
+    "type": "video",
+    "id": "Qtl8lJwbd4g",
+    "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g",
+    "title": "Escape 100 Cops, Win $500,000",
+    "viewCountInt": 134000000,
+    "publishedTimeText": "3mo ago",
+    "lengthSeconds": 1229
+   }
+  ]
+ }
+}

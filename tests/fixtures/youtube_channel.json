@@ -1,0 +1,16 @@
+{
+ "status": 200,
+ "body": {
+  "success": true,
+  "credits_remaining": null,
+  "credits_charged": 0,
+  "billing_mode": "owner",
+  "credits_comped": 1,
+  "channelId": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+  "handle": "MrBeast",
+  "name": "MrBeast",
+  "subscriberCount": 529000000,
+  "videoCountText": "1K videos",
+  "country": "United States"
+ }
+}
