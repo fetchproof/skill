@@ -8,9 +8,11 @@ npx skills add fetchproof/skill
 
 New accounts get 100 free credits at signup, plus 100 more for saying how you found us. Credits never expire. Failed requests cost nothing.
 
-![Real creator-teardown run on @khaby.lame from a new 100-credit account: 162.9M followers, 8.3% engagement, 3 credits, balance 97](examples/teardown-khaby-lame.png)
+![Real creator-teardown run on YouTube @MrBeast from a new 100-credit account: 529M subscribers, 146M median views, charged 3 credits, 97 remaining](examples/teardown-mrbeast.png)
 
-Real run, @khaby.lame on TikTok, 30 Nov 2026 at 3:34 PM CT, installed with `npx skills add fetchproof/skill` on a new 100-credit account: 4 calls, 3 credits, balance 100 → 97. Unedited output: [examples/khaby-lame.md](examples/khaby-lame.md).
+Real run, `creator-teardown https://www.youtube.com/@MrBeast`, 30 Nov 2026 at 3:44 PM CT, installed with `npx skills add fetchproof/skill` on a new 100-credit account: 4 calls, charged 3, 97 remaining. YouTube walled the transcript calls for this free account (402 requires_paid_pack, not charged), so the run says so in one line and keeps going. Unedited output: [examples/mrbeast.md](examples/mrbeast.md).
+
+And a TikTok-only creator: `creator-teardown @khaby.lame` → [examples/khaby-lame.md](examples/khaby-lame.md) (real run, same day, new account; header and credits line reformatted to the current output, numbers unchanged).
 
 ## Skills
 

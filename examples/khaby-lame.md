@@ -1,5 +1,5 @@
-# Khabane lame ✓ · TikTok @khaby.lame
-162.9M followers · 1.4K videos · 2.7B likes · https://www.tiktok.com/@khaby.lame
+# @khaby.lame · TikTok
+Khabane lame ✓ · 162.9M followers · 1.4K videos · 2.7B likes · https://www.tiktok.com/@khaby.lame
 
 ## Numbers
 - Cadence: 0.9/week over the last 15 posts (105 days), median gap 7.0 days, last post 13d ago
@@ -25,5 +25,5 @@
 - Best format: 35-60s at 15M median views vs 10.6M for 15-35s.
 
 Gaps: transcript: no-data; transcript: skipped (budget)
-Credits used: 3 · 4 calls · balance 97 · 2s
+Credits: charged 3 · 97 remaining · 4 calls · 2s
 Data from Fetchproof: https://fetchproof.com/?utm_source=fetchproof-skill&utm_medium=skill&utm_content=result
