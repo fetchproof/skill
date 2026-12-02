@@ -5,13 +5,13 @@
     "url": "https://fetchproof.com/?utm_source=fetchproof-skill&utm_medium=skill&utm_content=result"
   },
   "metadata": {
-    "description": "Agent skills for live creator analytics: YouTube, TikTok, Instagram, and X teardowns via the Fetchproof API."
+    "description": "Agent Skills for live public data: creator teardowns for YouTube, TikTok, Instagram and X, Meta Ad Library competitor research, and YouTube transcripts. For Claude Code, Codex, and Cursor."
   },
   "plugins": [
     {
       "name": "fetchproof",
-      "description": "Give it a handle, get the data your model can't reach. Creator teardowns and creator analytics from live YouTube, TikTok, Instagram, and X data.",
-      "version": "0.1.0",
+      "description": "Agent Skills for live public data: creator teardowns for YouTube, TikTok, Instagram and X, Meta Ad Library competitor research, and YouTube transcripts. For Claude Code, Codex, and Cursor.",
+      "version": "0.2.0",
       "source": "./",
       "category": "productivity",
       "homepage": "https://github.com/fetchproof/skill"

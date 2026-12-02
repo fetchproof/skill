@@ -1,7 +1,7 @@
 {
   "name": "fetchproof",
-  "version": "0.1.0",
-  "description": "Give it a handle, get the data your model can't reach. Creator teardowns and creator analytics from live YouTube, TikTok, Instagram, and X data, as an Agent Skill for Claude Code, Codex, and Cursor.",
+  "version": "0.2.0",
+  "description": "Agent Skills for live public data: creator teardowns for YouTube, TikTok, Instagram and X, Meta Ad Library competitor research, and YouTube transcripts. For Claude Code, Codex, and Cursor.",
   "homepage": "https://github.com/fetchproof/skill",
   "repository": "https://github.com/fetchproof/skill",
   "license": "MIT",
@@ -17,13 +17,19 @@
     "agent skills",
     "transcripts",
     "social media",
-    "research"
+    "research",
+    "meta ads",
+    "facebook ads",
+    "ad library",
+    "competitor research",
+    "youtube transcript",
+    "rag"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Fetchproof",
-    "shortDescription": "Creator teardowns and creator analytics from live YouTube, TikTok, Instagram, and X data.",
-    "longDescription": "creator-teardown pulls a creator's profile, recent posts, spoken hooks from their top videos, engagement rate and posting cadence from live YouTube, TikTok, Instagram and X data. An Agent Skill for Claude Code, Codex, and Cursor. Data from Fetchproof.",
+    "shortDescription": "Creator teardowns, Meta ad research, and YouTube transcripts from live public data.",
+    "longDescription": "Three skills. creator-teardown breaks down a YouTube, TikTok, Instagram or X creator: stats, top posts, spoken hooks, engagement and cadence. meta-ad-spy groups a brand's active Facebook and Instagram ads by format, CTA, landing page, hook and run length. youtube-transcript returns transcripts for a video or a channel's latest uploads as text, timestamped lines or RAG chunks. Data from Fetchproof.",
     "category": "Research",
     "capabilities": [
       "Interactive",

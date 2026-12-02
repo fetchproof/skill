@@ -1,7 +1,7 @@
 {
   "name": "fetchproof",
-  "version": "0.1.0",
-  "description": "Give it a handle, get the data your model can't reach. Creator teardowns and creator analytics from live YouTube, TikTok, Instagram, and X data, as an Agent Skill for Claude Code, Codex, and Cursor.",
+  "version": "0.2.0",
+  "description": "Agent Skills for live public data: creator teardowns for YouTube, TikTok, Instagram and X, Meta Ad Library competitor research, and YouTube transcripts. For Claude Code, Codex, and Cursor.",
   "author": {
     "name": "Fetchproof",
     "url": "https://github.com/fetchproof"
@@ -21,7 +21,13 @@
     "agent skills",
     "transcripts",
     "social media",
-    "research"
+    "research",
+    "meta ads",
+    "facebook ads",
+    "ad library",
+    "competitor research",
+    "youtube transcript",
+    "rag"
   ],
   "skills": "./skills/"
 }
