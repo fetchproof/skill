@@ -1,0 +1,183 @@
+{
+ "/v1/youtube/video/transcript?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ": [
+  200,
+  {
+   "success": true,
+   "credits_remaining": 100,
+   "credits_charged": 1,
+   "videoId": "dQw4w9WgXcQ",
+   "type": "manual",
+   "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "transcript": [
+    {
+     "text": "[\u266a\u266a\u266a]",
+     "startMs": "1360",
+     "endMs": "3040",
+     "startTimeText": "0:01"
+    },
+    {
+     "text": "\u266a We're no strangers to love \u266a",
+     "startMs": "18640",
+     "endMs": "21880",
+     "startTimeText": "0:18"
+    },
+    {
+     "text": "\u266a You know the rules and so do I \u266a",
+     "startMs": "22640",
+     "endMs": "26960",
+     "startTimeText": "0:22"
+    }
+   ],
+   "transcript_only_text": "[\u266a\u266a\u266a] \u266a We're no strangers to love \u266a \u266a You know the rules and so do I \u266a \u266a A full commitment's what I'm thinking of \u266a \u266a You wouldn't get this from any other guy \u266a \u266a I just wanna tell you how I'm feeling \u266a \u266a Gotta make you understand \u266a \u266a N...",
+   "language": "en"
+  }
+ ],
+ "/v1/youtube/video?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ": [
+  200,
+  {
+   "success": true,
+   "credits_charged": 1,
+   "id": "dQw4w9WgXcQ",
+   "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "title": "Rick Astley - Never Gonna Give You Up (Official Video)",
+   "channel": {
+    "title": "Rick Astley",
+    "handle": "RickAstleyYT"
+   },
+   "durationFormatted": "3:33"
+  }
+ ],
+ "/v1/youtube/channel-videos?handle=NASA": [
+  200,
+  {
+   "success": true,
+   "credits_remaining": 100,
+   "credits_charged": 1,
+   "videos": [
+    {
+     "type": "video",
+     "id": "K8DG7LUTbaM",
+     "url": "https://www.youtube.com/watch?v=K8DG7LUTbaM",
+     "title": "Who Can Be a NASA Astronaut? Myth or Fact",
+     "description": null,
+     "thumbnail": "https://i.ytimg.com/vi/K8DG7LUTbaM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCAR4fWpoFLGaUUkjeFM_eykMhL_Q",
+     "channel": null,
+     "viewCountText": "8.8K",
+     "viewCountInt": 8800,
+     "publishedTimeText": "3h ago",
+     "publishedTime": null,
+     "lengthText": "1:04",
+     "lengthSeconds": 64
+    },
+    {
+     "type": "video",
+     "id": "eXrd5sNdacA",
+     "url": "https://www.youtube.com/watch?v=eXrd5sNdacA",
+     "title": "MAX POWER: Highlights from NASA\u2019s First-Ever Tech Expo and Air Show",
+     "description": null,
+     "thumbnail": "https://i.ytimg.com/vi/eXrd5sNdacA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBcktZLAmi2jgCFv8AddTMEk5Kw8Q",
+     "channel": null,
+     "viewCountText": "80K",
+     "viewCountInt": 80000,
+     "publishedTimeText": "7d ago",
+     "publishedTime": null,
+     "lengthText": "1:27",
+     "lengthSeconds": 87
+    },
+    {
+     "type": "video",
+     "id": "hQsM8aYR5mw",
+     "url": "https://www.youtube.com/watch?v=hQsM8aYR5mw",
+     "title": "NASA Expands Lunar Delivery Network to Support Moon Base Development",
+     "description": null,
+     "thumbnail": "https://i.ytimg.com/vi/hQsM8aYR5mw/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBXkMvHV995XW5Y-CkNKoMxxooePA",
+     "channel": null,
+     "viewCountText": "63K",
+     "viewCountInt": 63000,
+     "publishedTimeText": "8d ago",
+     "publishedTime": null,
+     "lengthText": "1:35",
+     "lengthSeconds": 95
+    }
+   ],
+   "continuationToken": "4qmFsgLZCRIYVUNMQV9EaVIxRmZLTnZqdVVwQkhteWxRGrwJOGdhRUJ4cUJCM3ItQmpyN0Jnb2tObUkzTkRSaVpqWXRNREF3TUMweVltUTRMVGxsTVRndFpEUm1OVFEzWmpnM056UmpFdEFHUVdOV09GWmtWVEpZYjBKeGVXTnpjM1ZpZEUxbmJUTkpaVFZyU0RBdGExOXZPVzl2V1V4RFVWTnplRlZUT1VSTVZVSTBjM..."
+  }
+ ],
+ "/v1/youtube/video/transcript?url=https://www.youtube.com/watch?v=K8DG7LUTbaM": [
+  200,
+  {
+   "success": true,
+   "credits_remaining": 100,
+   "credits_charged": 1,
+   "videoId": "K8DG7LUTbaM",
+   "type": "manual",
+   "url": "https://www.youtube.com/watch?v=K8DG7LUTbaM",
+   "transcript": [
+    {
+     "text": "[\u266a\u266a\u266a]",
+     "startMs": "1360",
+     "endMs": "3040",
+     "startTimeText": "0:01"
+    },
+    {
+     "text": "\u266a We're no strangers to love \u266a",
+     "startMs": "18640",
+     "endMs": "21880",
+     "startTimeText": "0:18"
+    },
+    {
+     "text": "\u266a You know the rules and so do I \u266a",
+     "startMs": "22640",
+     "endMs": "26960",
+     "startTimeText": "0:22"
+    }
+   ],
+   "transcript_only_text": "[\u266a\u266a\u266a] \u266a We're no strangers to love \u266a \u266a You know the rules and so do I \u266a \u266a A full commitment's what I'm thinking of \u266a \u266a You wouldn't get this from any other guy \u266a \u266a I just wanna tell you how I'm feeling \u266a \u266a Gotta make you understand \u266a \u266a N...",
+   "language": "en"
+  }
+ ],
+ "/v1/youtube/video/transcript?url=https://www.youtube.com/watch?v=eXrd5sNdacA": [
+  200,
+  {
+   "success": true,
+   "credits_remaining": 100,
+   "credits_charged": 1,
+   "videoId": "eXrd5sNdacA",
+   "type": "manual",
+   "url": "https://www.youtube.com/watch?v=eXrd5sNdacA",
+   "transcript": [
+    {
+     "text": "[\u266a\u266a\u266a]",
+     "startMs": "1360",
+     "endMs": "3040",
+     "startTimeText": "0:01"
+    },
+    {
+     "text": "\u266a We're no strangers to love \u266a",
+     "startMs": "18640",
+     "endMs": "21880",
+     "startTimeText": "0:18"
+    },
+    {
+     "text": "\u266a You know the rules and so do I \u266a",
+     "startMs": "22640",
+     "endMs": "26960",
+     "startTimeText": "0:22"
+    }
+   ],
+   "transcript_only_text": "[\u266a\u266a\u266a] \u266a We're no strangers to love \u266a \u266a You know the rules and so do I \u266a \u266a A full commitment's what I'm thinking of \u266a \u266a You wouldn't get this from any other guy \u266a \u266a I just wanna tell you how I'm feeling \u266a \u266a Gotta make you understand \u266a \u266a N...",
+   "language": "en"
+  }
+ ],
+ "/v1/youtube/video/transcript?url=https://www.youtube.com/watch?v=hQsM8aYR5mw": [
+  200,
+  {
+   "success": true,
+   "credits_charged": 0,
+   "videoId": "hQsM8aYR5mw",
+   "transcript": null,
+   "transcript_only_text": null,
+   "notFound": true
+  }
+ ]
+}
