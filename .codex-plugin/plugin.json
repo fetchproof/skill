@@ -37,6 +37,14 @@
     "capabilities": [
       "Interactive",
       "Read"
-    ]
+    ],
+    "developerName": "Fetchproof",
+    "websiteURL": "https://fetchproof.com",
+    "privacyPolicyURL": "https://fetchproof.com/privacy",
+    "termsOfServiceURL": "https://fetchproof.com/terms"
+  },
+  "author": {
+    "name": "Fetchproof",
+    "url": "https://fetchproof.com"
   }
 }
