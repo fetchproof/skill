@@ -1,13 +1,14 @@
-# Fetchproof skills: creator teardowns, Meta ad research, YouTube transcripts
+# Fetchproof skills: creator teardowns, viral hooks, Meta ad research, YouTube transcripts
 
 [![License: MIT](https://img.shields.io/github/license/fetchproof/skill)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/fetchproof/skill)](https://github.com/fetchproof/skill/stargazers)
 
-Three Agent Skills for Claude Code, Codex, and Cursor. They pull live public data that your model can't fetch on its own.
+Four Agent Skills for Claude Code, Codex, and Cursor. They pull live public data that your model can't fetch on its own.
 
 | Skill | Give it | You get | Credits |
 |---|---|---|---|
 | [`creator-teardown`](skills/creator-teardown/SKILL.md) | a YouTube, TikTok, Instagram, or X handle | profile stats, top posts, spoken hooks, engagement rate, posting cadence | about 3 |
+| [`viral-hooks`](skills/viral-hooks/SKILL.md) | a niche or keyword | YouTube or TikTok videos ranked by views ÷ audience size, with the spoken hook from the first 15 seconds of the top outliers | 4 to 10 |
 | [`meta-ad-spy`](skills/meta-ad-spy/SKILL.md) | a brand or Facebook page name | its active Facebook and Instagram ads grouped by format, CTA, landing page, reused hook, and how long each ad has run | about 3 |
 | [`youtube-transcript`](skills/youtube-transcript/SKILL.md) | a video URL or a channel `@handle` | the transcript as plain text, timestamped lines, or JSON chunks for RAG | 1 per video |
 
@@ -24,7 +25,7 @@ Claude Code plugin:
 
 Works with Claude Code, Cursor, Codex, and other [Agent Skills](https://agentskills.io) hosts. Add `-g` for all projects, or `-a claude-code` / `-a cursor` / `-a codex` to target one. To install by hand, copy a folder from `skills/` into your agent's skills folder (for example `~/.claude/skills/`).
 
-All three use one key (`FETCHPROOF_API_KEY`) and Python 3.8+ with no dependencies.
+All four use one key (`FETCHPROOF_API_KEY`) and Python 3.8+ with no dependencies.
 
 ## creator-teardown
 
@@ -62,6 +63,27 @@ A typical YouTube or TikTok teardown costs about 3 credits — the MrBeast examp
 New accounts get 100 free credits at signup, plus 100 more for saying how you found us. Credits are prepaid and never expire. There is no subscription.
 
 Packs: $27 for 25,000 credits, or $297 for 500,000 credits. [fetchproof.com/pricing](https://fetchproof.com/pricing?utm_source=fetchproof-skill&utm_medium=skill&utm_content=result)
+
+## viral-hooks
+
+Ask your agent:
+
+> find outlier videos about home espresso and show me their hooks
+> what's blowing up on tiktok for meal prep?
+
+Or run it:
+
+```
+cd skills/viral-hooks
+python3 scripts/viral_hooks.py "home espresso"                              # YouTube, this month
+python3 scripts/viral_hooks.py "home espresso" --type shorts --period this_week
+python3 scripts/viral_hooks.py "meal prep" --platform tiktok
+python3 scripts/viral_hooks.py "home espresso" --json
+```
+
+It searches for the popular videos in a niche and looks up each creator's subscriber or follower count. Videos are then ranked by views divided by that number. A 2M-view video from a 40K-subscriber channel ranks above a 5M-view video from a 20M channel. For the top three it pulls the transcript and keeps the first ~15 seconds, skipping `[Music]`-style tags.
+
+TikTok runs cost about 4 credits because follower counts come back with the search. YouTube costs 6 to 10, depending on how many different channels show up. Runs are capped at 10 credits by default (`--max-credits`).
 
 ## meta-ad-spy
 
@@ -159,6 +181,9 @@ Create an account at [app.fetchproof.com](https://app.fetchproof.com/?utm_source
 
 **Can I get YouTube transcripts without running a teardown?**
 Yes. Use `youtube-transcript`. It takes a video link or a channel handle and returns the transcript as text, timestamped lines, or JSON chunks.
+
+**How do I find outlier videos and hooks in my niche?**
+Use `viral-hooks` with a keyword, for example "find outlier videos about home espresso". It ranks popular videos by views ÷ subscribers (YouTube) or followers (TikTok) and shows the opening lines of the top ones.
 
 **How do I see a competitor's Facebook and Instagram ads?**
 Use `meta-ad-spy` with the brand name, for example "what ads is Gymshark running?". It reads the brand's active ads from the Meta Ad Library and groups them by format, CTA, landing page, and run length.
