@@ -5,13 +5,13 @@
     "url": "https://fetchproof.com/?utm_source=fetchproof-skill&utm_medium=skill&utm_content=result"
   },
   "metadata": {
-    "description": "Agent Skills for live public data: creator teardowns, viral hook and outlier research for YouTube and TikTok, Meta Ad Library competitor research, and YouTube transcripts. For Claude Code, Codex, and Cursor."
+    "description": "Agent Skills for live public data: creator teardowns, viral hook and outlier research for YouTube and TikTok, Meta Ad Library competitor research, YouTube transcripts, and Reddit pain-point research. For Claude Code, Codex, and Cursor."
   },
   "plugins": [
     {
       "name": "fetchproof",
-      "description": "Agent Skills for live public data: creator teardowns, viral hook and outlier research for YouTube and TikTok, Meta Ad Library competitor research, and YouTube transcripts. For Claude Code, Codex, and Cursor.",
-      "version": "0.3.0",
+      "description": "Agent Skills for live public data: creator teardowns, viral hook and outlier research for YouTube and TikTok, Meta Ad Library competitor research, YouTube transcripts, and Reddit pain-point research. For Claude Code, Codex, and Cursor.",
+      "version": "0.4.0",
       "source": "./",
       "category": "productivity",
       "homepage": "https://github.com/fetchproof/skill"

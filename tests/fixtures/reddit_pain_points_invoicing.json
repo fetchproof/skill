@@ -1,0 +1,392 @@
+{
+ "/v1/reddit/search?subreddit=freelance&filter=comments": [
+  200,
+  {
+   "success": true,
+   "credits_charged": 1,
+   "posts": [
+    {
+     "id": "19tfug0f2psw0",
+     "subreddit": "freelance",
+     "selftext": "Same story as a lot of people this year, harvest moved to pricing that counts your projects, clients and invoices on top of the seat, so a one person shop with lots of small jobs gets hit the hardest. I am the founder of quanta.is and it works the way you're used to, a timer or weekly grid by project and then invoices straight from your unbilled hours, and it's $10/month flat for one person no matter how many projects or invoices you have, the harvest CSV import has a review step and undo so your history comes with you https://quanta.is/compare/harvest I can give you a personal demo if you'd like or you can just try it free for 14 days!",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1y8w5kr/need_a_good_timetrackingbilling_app/19tfug0f2psw0/",
+     "created_at_iso": "2026-11-30T23:50:51.000Z"
+    },
+    {
+     "id": "19tfpn6jbxqpx",
+     "subreddit": "freelance",
+     "selftext": "I have been using Zoho Books professional edition. Handles bookkeeping and time tracking. Easy to generate an invoice each month with just a few clicks from your timesheet. Works for retainers and projects too. ",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1y8w5kr/need_a_good_timetrackingbilling_app/19tfpn6jbxqpx/",
+     "created_at_iso": "2026-11-30T22:03:12.000Z"
+    },
+    {
+     "id": "19tfn9picskuc",
+     "subreddit": "freelance",
+     "selftext": "I like having an accounting of projects and hours that I can automatically use to generate an invoice. Manual tracking for me is not an option, as I’m likely to forget.",
+     "score": 2,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1y8w5kr/need_a_good_timetrackingbilling_app/19tfn9picskuc/",
+     "created_at_iso": "2026-11-30T21:09:59.000Z"
+    },
+    {
+     "id": "19tfkyc42h37n",
+     "subreddit": "freelance",
+     "selftext": "I switched from Harvest to [Keito](https://keito.ai/). It automatically imports Harvest data, has easy to understand plans (that are flat rate and don't increase if you have more projects or more invoices in a month like Harvest's), and has responsive support (whenever I have found bugs, they have been quickly fixed, even if they were cosmetic issues).",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1y8w5kr/need_a_good_timetrackingbilling_app/19tfkyc42h37n/",
+     "created_at_iso": "2026-11-30T20:18:03.000Z"
+    },
+    {
+     "id": "19tfkeobzh3sx",
+     "subreddit": "freelance",
+     "selftext": "https://nokotime.com is easy to use, reasonably priced and it saves me hours every month when I send out invoices to clients. You can also add other charges to the invoice apart from your time.",
+     "score": 3,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1y8w5kr/need_a_good_timetrackingbilling_app/19tfkeobzh3sx/",
+     "created_at_iso": "2026-11-30T20:05:49.000Z"
+    },
+    {
+     "id": "19tdtpjpmphxe",
+     "subreddit": "freelance",
+     "selftext": "Add up every hour you spend on each client, including scheduling and the emails about it, then divide what they paid by that total. That's your real rate for them. For the two smaller clients it's usually lower than the rate on the invoice, and that's the number to look at.\n\nWhat tends to work is a written rule for what goes on the invoice. Calls and emails about their project are billable. Your own scoping and planning for their work is billable too. Invoicing, bookkeeping and general business admin are not. Then apply the same rule to all three clients. Otherwise the discount gets paid twice, once in the rate and again in the hours you quietly absorb.\n\nIf the discount is for the reviews, put an end date on it in writing.",
+     "score": 3,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1y7y8oj/how_much_of_a_billed_hour_for_you_is_a_full_hour/19tdtpjpmphxe/",
+     "created_at_iso": "2026-11-29T20:40:07.000Z"
+    },
+    {
+     "id": "19s49j2o31ehw",
+     "subreddit": "freelance",
+     "selftext": "The thing that stopped most of my scope creep was treating the first reply as the scope, not the kickoff call. When an inquiry comes in I answer the same day with three lines: what is included, how many revision rounds, and that anything else gets a short written quote before I start it. Later, when a quick extra shows up, I don't debate whether it's small. I paste those three lines back, name the add-on, and give a price and a new date. Clients rarely get offended if the rule was visible on day one. The fights I had were when I did the extra first and invoiced after.",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1xlzz9p/how_do_you_prevent_scope_creep_when_working_with/19s49j2o31ehw/",
+     "created_at_iso": "2026-11-04T07:47:00.000Z"
+    },
+    {
+     "id": "19s0et9yz7pd1",
+     "subreddit": "freelance",
+     "selftext": "Sorry you're dealing with this, it's a rough spot. A few things that tend to help: 1. Stop asking \"any update?\" and send one calm, written invoice notice stating the amount owed, what was delivered and approved (cite the date he approved the drafts), and a specific payment date, e.g. \"Please confirm payment of $X by \\[date, 7 days out\\].\" A concrete date is much harder to ignore than an open question. 2. Don't accept the 50% as \"final\" in writing unless you actually agree. Reply that you dispute the retroactive quality claim since he approved the briefs and revisions, and that you're open to discussing the remaining balance. 3. Save everything now: approvals, delivered files, the invoice, his email. Keep the tone factual, not angry. If the amount is big enough, a short lawyer's demand letter often gets a reply when emails don't.",
+     "score": 2,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1xkf2r2/hi_guys_im_looking_for_advice/19s0et9yz7pd1/",
+     "created_at_iso": "2026-11-02T03:56:57.000Z"
+    },
+    {
+     "id": "19ryf0vpmfvhd",
+     "subreddit": "freelance",
+     "selftext": "so he approved your drafts, you made the revisions he asked for, and then AFTER you deliver 50+ videos he suddenly discovers quality issues AND an AI problem? thats not a quality complaint thats an invoice arriving and him deciding he'd rather keep the money. the timing is the whole thing, nobody with a real problem with your work waits until everything is submitted and then goes silent for weeks, the silence is him working out how to pay you less. and 'final' in an email means nothing, him writing final doesnt make it final, he can write final on a napkin. the access revocation is also very telling because he cut Slack, Canva, Dropbox and Docs all at once which means he had someone actually sit down and do it, that takes effort, thats not a guy whos too busy to reply to your emails thats a guy who decided. retroactive AI usage claims are the laziest excuse going right now because nobody can prove or disprove it and it sounds serious enough to justify 50%, but he approved the drafts, if the videos were AI slop he had every chance to say so before you made 50 of them. i dont know what your contract situation is because you didnt say, and honestly if theres nothing in writing with milestones this is going to be ugly, but do not accept 50% as a favour from him, hes not doing you a favour hes just negotiating after delivery which you cant do, the money was supposed to be the simple part",
+     "score": 3,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1xkf2r2/hi_guys_im_looking_for_advice/19ryf0vpmfvhd/",
+     "created_at_iso": "2026-11-01T01:07:26.000Z"
+    },
+    {
+     "id": "19rho8x8n2kit",
+     "subreddit": "freelance",
+     "selftext": "Two simple steps to address this. \n\nFirst. Always always always send progress invoices monthly, especially on paused jobs!!! \n\nThe longer a project is delayed, the less priority it gets. I have invoiced and been paid for work up to the completion percentage, so what's the worst that can happen? They let me go? Don't threaten me with a good time. \n\nSecond: When the job schedule changes, it goes to the 'back of the line' behind already scheduled work and personal items. \n\nHi client, I'm excited to hear that we'll be finalizing this work! I can schedule this beginning on (date) and will be (small) percent open that month to complete it.\n",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1xbzp74/should_i_charge_a_fee_after_a_client_rescheduled/19rho8x8n2kit/",
+     "created_at_iso": "2026-10-22T15:53:05.000Z"
+    },
+    {
+     "id": "19rhl7u2greqo",
+     "subreddit": "freelance",
+     "selftext": "Did you already get full payment, or is that final invoice waiting until after the launch?  If it is waiting, I'd give her the final bill now (or at least bill her for everything up to this point) and do what others have said - offer her one FINAL reschedule and charge for anything beyond that. ",
+     "score": 3,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1xbzp74/should_i_charge_a_fee_after_a_client_rescheduled/19rhl7u2greqo/",
+     "created_at_iso": "2026-10-22T14:45:09.000Z"
+    },
+    {
+     "id": "19rhiqlt3ijqc",
+     "subreddit": "freelance",
+     "selftext": "I am constantly waiting on clients to send me stuff, review stuff, you name it. I don't hold space on my schedule for them until I actually have content in hand to begin. I do however bill projects \"in progress\" if they become idle for 30 days. If I were you, I would invoice the project to date and move on. If they connect with you again, that is when you say it can be scheduled in December. This is also your opportunity to send a change order if anything is out of scope from the original contract. I would reconsider that fee for canceling/rescheduling. Freelancing is unpredictable and one thing I have learned is that I can pencil in a project on my schedule but more often than not, the client will be late in getting me what I need to begin. So, instead of the policy of charging if they reschedule, tell the client you can guarantee delivery by X date if the project begins on X date. Don't refuse other work because you are holding space for another project that you are waiting on. Sometimes this backfires in that you have a really busy couple of days but in my opinion, that is better than having nothing to do because you held space for client A and therefore turned down work from client B.",
+     "score": 11,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/freelance/comments/1xbzp74/should_i_charge_a_fee_after_a_client_rescheduled/19rhiqlt3ijqc/",
+     "created_at_iso": "2026-10-22T13:49:35.000Z"
+    }
+   ],
+   "after": "1791303742",
+   "_tier": "arctic-shift"
+  }
+ ],
+ "/v1/reddit/search?subreddit=freelance&filter=posts": [
+  200,
+  {
+   "success": true,
+   "credits_charged": 1,
+   "posts": [
+    {
+     "id": "1xzfmno",
+     "subreddit": "freelance",
+     "title": "What's your biggest frustration with invoicing as a freelancer?",
+     "selftext": "[removed]",
+     "score": 1,
+     "url": "https://www.reddit.com/r/freelance/comments/1xzfmno/whats_your_biggest_frustration_with_invoicing_as/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1xzfmno/whats_your_biggest_frustration_with_invoicing_as/",
+     "created_at_iso": "2026-11-18T13:47:16.000Z"
+    },
+    {
+     "id": "1xyyndi",
+     "subreddit": "freelance",
+     "title": "Solo freelancers outside the US/Canada: how do you handle invoicing and getting paid?",
+     "selftext": "[removed]",
+     "score": 0,
+     "url": "https://www.reddit.com/r/freelance/comments/1xyyndi/solo_freelancers_outside_the_uscanada_how_do_you/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1xyyndi/solo_freelancers_outside_the_uscanada_how_do_you/",
+     "created_at_iso": "2026-11-17T22:42:53.000Z"
+    },
+    {
+     "id": "1xwahbc",
+     "subreddit": "freelance",
+     "title": "I built a simple invoicing app for freelancers and small businesses. Roast it, please.",
+     "selftext": "[removed]",
+     "score": 0,
+     "url": "https://www.reddit.com/r/freelance/comments/1xwahbc/i_built_a_simple_invoicing_app_for_freelancers/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1xwahbc/i_built_a_simple_invoicing_app_for_freelancers/",
+     "created_at_iso": "2026-11-14T19:06:12.000Z"
+    },
+    {
+     "id": "1wu51mf",
+     "subreddit": "freelance",
+     "title": "I set 5 public growth gates for my invoicing tool 18 days ago. Here's the honest scorecard (4 passed, 1 missed, $0 revenue).",
+     "selftext": "[removed]",
+     "score": 1,
+     "url": "https://www.reddit.com/r/freelance/comments/1wu51mf/i_set_5_public_growth_gates_for_my_invoicing_tool/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1wu51mf/i_set_5_public_growth_gates_for_my_invoicing_tool/",
+     "created_at_iso": "2026-09-30T13:31:49.000Z"
+    },
+    {
+     "id": "1wqy7ow",
+     "subreddit": "freelance",
+     "title": "Built a $4.99 one-time invoicing app because I was tired of subscription fatigue",
+     "selftext": "[removed]",
+     "score": 1,
+     "url": "https://www.reddit.com/r/freelance/comments/1wqy7ow/built_a_499_onetime_invoicing_app_because_i_was/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1wqy7ow/built_a_499_onetime_invoicing_app_because_i_was/",
+     "created_at_iso": "2026-09-26T18:45:22.000Z"
+    },
+    {
+     "id": "1wqliqw",
+     "subreddit": "freelance",
+     "title": "What's your biggest invoicing pain point? (Discussion)",
+     "selftext": "[removed]",
+     "score": 0,
+     "url": "https://www.reddit.com/r/freelance/comments/1wqliqw/whats_your_biggest_invoicing_pain_point_discussion/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1wqliqw/whats_your_biggest_invoicing_pain_point_discussion/",
+     "created_at_iso": "2026-09-26T08:44:47.000Z"
+    },
+    {
+     "id": "1wp73ly",
+     "subreddit": "freelance",
+     "title": "How do you handle invoicing and chasing payments from direct clients? (Discussion, not selling)",
+     "selftext": "[removed]",
+     "score": 0,
+     "url": "https://www.reddit.com/r/freelance/comments/1wp73ly/how_do_you_handle_invoicing_and_chasing_payments/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1wp73ly/how_do_you_handle_invoicing_and_chasing_payments/",
+     "created_at_iso": "2026-09-24T16:57:23.000Z"
+    },
+    {
+     "id": "1w9nvcd",
+     "subreddit": "freelance",
+     "title": "Tired of bloated $40/mo invoicing tools, so I built a fast & sleek quote generator with mobile e-signatures",
+     "selftext": "[removed]",
+     "score": 1,
+     "url": "https://www.reddit.com/r/freelance/comments/1w9nvcd/tired_of_bloated_40mo_invoicing_tools_so_i_built/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1w9nvcd/tired_of_bloated_40mo_invoicing_tools_so_i_built/",
+     "created_at_iso": "2026-09-07T09:56:42.000Z"
+    },
+    {
+     "id": "1vvoywx",
+     "subreddit": "freelance",
+     "title": "Freelancers/solopreneurs of India: How do you handle leads, quotes, invoicing ?",
+     "selftext": "[removed]",
+     "score": 1,
+     "url": "https://www.reddit.com/r/freelance/comments/1vvoywx/freelancerssolopreneurs_of_india_how_do_you/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1vvoywx/freelancerssolopreneurs_of_india_how_do_you/",
+     "created_at_iso": "2026-08-22T21:49:01.000Z"
+    },
+    {
+     "id": "1vj5njv",
+     "subreddit": "freelance",
+     "title": "What are you all using for proposals/contracts/invoicing now that HoneyBook and Dubsado keep raising prices?",
+     "selftext": "[removed]",
+     "score": 0,
+     "url": "https://www.reddit.com/r/freelance/comments/1vj5njv/what_are_you_all_using_for/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1vj5njv/what_are_you_all_using_for/",
+     "created_at_iso": "2026-08-08T20:04:58.000Z"
+    },
+    {
+     "id": "1vgw48r",
+     "subreddit": "freelance",
+     "title": "Anyone using AI for invoicing yet?",
+     "selftext": "[removed]",
+     "score": 1,
+     "url": "https://www.reddit.com/r/freelance/comments/1vgw48r/anyone_using_ai_for_invoicing_yet/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1vgw48r/anyone_using_ai_for_invoicing_yet/",
+     "created_at_iso": "2026-08-06T06:19:09.000Z"
+    },
+    {
+     "id": "1vemcw9",
+     "subreddit": "freelance",
+     "title": "Consulting Hours Tracking and invoicing",
+     "selftext": "[removed]",
+     "score": 0,
+     "url": "https://www.reddit.com/r/freelance/comments/1vemcw9/consulting_hours_tracking_and_invoicing/",
+     "permalink": "https://www.reddit.com/r/freelance/comments/1vemcw9/consulting_hours_tracking_and_invoicing/",
+     "created_at_iso": "2026-08-03T18:52:45.000Z"
+    }
+   ],
+   "after": "1783734558",
+   "_tier": "arctic-shift"
+  }
+ ],
+ "/v1/reddit/search?subreddit=smallbusiness&filter=comments": [
+  200,
+  {
+   "success": true,
+   "credits_charged": 1,
+   "posts": [
+    {
+     "id": "19tlus3iibe81",
+     "subreddit": "smallbusiness",
+     "selftext": "[Scany](https://zappira.com/scany/) can turn your receipts, invoices and warranties into PDFs you file with folders and tags. Its policy says scan contents are processed locally. It’s a manual scan-and-file option rather than automatic document retrieval.",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1ybxm1y/how_do_you_handle_paper/19tlus3iibe81/",
+     "created_at_iso": "2026-12-04T08:41:08.000Z"
+    },
+    {
+     "id": "19tlump5fzqwx",
+     "subreddit": "smallbusiness",
+     "selftext": "> get clients to pay before everyone disappears for holidays\n\nask their accounts payable person when the last payment run before the break is. a lot of companies do one final batch mid december and anything that lands after it just sits till january. once you know the date, invoice a few days before it and say so in the email, like \"sending now so it makes your last run on the 18th\". the discount is kinda overkill imo, usually the date is what was missing",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1ychmbs/how_do_you_get_clients_to_pay_before_everyone/19tlump5fzqwx/",
+     "created_at_iso": "2026-12-04T08:37:46.000Z"
+    },
+    {
+     "id": "19tlst9hh82yr",
+     "subreddit": "smallbusiness",
+     "selftext": "one thing that helps with bigger clients: ask their accounts team when the last payment run before the break is. a lot of companies do a final run mid december and anything that lands after it waits till jan. get the invoice in before that date and send it straight to AP with the PO number or whatever they need on it, not just to your contact who's about to go on leave",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1ychmbs/how_do_you_get_clients_to_pay_before_everyone/19tlst9hh82yr/",
+     "created_at_iso": "2026-12-04T07:57:01.000Z"
+    },
+    {
+     "id": "19tlqjwgjqyv4",
+     "subreddit": "smallbusiness",
+     "selftext": "A December discount doesn't get service invoices paid. A deposit and a due date written before you start does. Invoice on the 15th at net 30 and you already agreed to January, so I put December jobs on net 7 or due before the 20th, and I don't start the next piece while the last invoice is still open. A late fee is mostly a number you cite in January. An early-pay discount just teaches them to wait for it.",
+     "score": 2,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1ychmbs/how_do_you_get_clients_to_pay_before_everyone/19tlqjwgjqyv4/",
+     "created_at_iso": "2026-12-04T07:06:20.000Z"
+    },
+    {
+     "id": "19tlhqy3qoirp",
+     "subreddit": "smallbusiness",
+     "selftext": "Between the two options, the buffer fee is the one that scales, because it doesn't depend on clients changing their habits. Two things that make the fee version hold up:\n\n1. Size it from data, not a guess. Track the texted tweaks for one month - count and total time - then set the monthly allowance from that actual number. Showing the tracked total when you propose it makes the fee read as a reflection of their pattern, not a markup.\n\n2. Define the boundary in writing. Your contract already bakes in two revision rounds, so the useful move is agreeing on what counts as covered by those rounds versus a billable tweak. That line is different in every contract, so it has to be spelled out in yours. Put the monthly allowance and its cap into the renewal terms, and list it as its own invoice line so the client sees the boundary every month.\n\nThe separate work line is still worth having for your own evenings, but treat it as a sanity measure rather than the scope fix.",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1yc7s6h/handling_scope_creep_when_clients_text_small/19tlhqy3qoirp/",
+     "created_at_iso": "2026-12-04T03:48:57.000Z"
+    },
+    {
+     "id": "19tle36iilbd0",
+     "subreddit": "smallbusiness",
+     "selftext": "If you want everything on a machine you control, Paperless-ngx is the usual answer: scan or photograph the papers, it OCRs them, and you search from there. It's free, but you'll be setting up and maintaining the server yourself.\n\nIf you'd rather skip that, this is exactly what I built Papertight\\[.\\]app for: you drop in or email invoices, receipts, warranties and contracts, it reads them, and you can search or ask questions with every answer tied back to the source document. On the leak worry, it's hosted in the EU with zero data retention on the AI side, so your customers' documents aren't kept or used to train anything. There's also a free tier with no card, so you can try it on a stack of real papers before paying for anything. Full disclosure, I'm the founder.",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1ybxm1y/how_do_you_handle_paper/19tle36iilbd0/",
+     "created_at_iso": "2026-12-04T02:26:53.000Z"
+    },
+    {
+     "id": "19tl9zdg0u9du",
+     "subreddit": "smallbusiness",
+     "selftext": "Two hours a month for the regulars, minutes on the invoice, change order after. A 15% pad covers the same texts without the monthly tally",
+     "score": 2,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1yc7s6h/handling_scope_creep_when_clients_text_small/19tl9zdg0u9du/",
+     "created_at_iso": "2026-12-04T00:54:50.000Z"
+    },
+    {
+     "id": "19tl9vrwao26d",
+     "subreddit": "smallbusiness",
+     "selftext": "Gonna use that yes check once they pass two hours, then a change order. Under the cap the minutes ride the invoice",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1yc7s6h/handling_scope_creep_when_clients_text_small/19tl9vrwao26d/",
+     "created_at_iso": "2026-12-04T00:52:36.000Z"
+    },
+    {
+     "id": "19tl9n0wadsea",
+     "subreddit": "smallbusiness",
+     "selftext": "I'd do both, but a buffer fee on its own tends to get abused because the client sees it as \"free changes\".\n\nWhat works better is a simple rule in the quote: small changes are welcome by text, but they get logged and billed in blocks. For example, the quote includes a set amount of minor tweaks a month, anything beyond that is billed at your hourly rate, and you send the running list with the invoice. The client keeps the convenience of texting, you keep a paper trail.\n\nPractically, reply to each request with something like \"Got it, adding to this month's change list\" and copy it into one shared doc or your job notes the same day. If a text is really new work, say so right then: \"That's outside the original scope, I'll send a quick quote.\" Saying it in the moment is much easier than arguing at invoice time.\n\nA separate work number mostly helps with boundaries, not scope. The log is what protects you.",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1yc7s6h/handling_scope_creep_when_clients_text_small/19tl9n0wadsea/",
+     "created_at_iso": "2026-12-04T00:47:09.000Z"
+    },
+    {
+     "id": "19tl7t5o4dwqt",
+     "subreddit": "smallbusiness",
+     "selftext": "I’d add one step to the email handoff: tell them whether the tweak is included, then get a quick yes before starting anything billable. Something like, “Happy to help. I’ve logged this for Friday. It’s outside the current scope and should take about 30 minutes. Want me to go ahead, or bundle it with your next round?” That gives them a choice while it’s still a small request and keeps the invoice from being the first time they hear it costs extra.",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1yc7s6h/handling_scope_creep_when_clients_text_small/19tl7t5o4dwqt/",
+     "created_at_iso": "2026-12-04T00:06:07.000Z"
+    },
+    {
+     "id": "19tl7astnpddu",
+     "subreddit": "smallbusiness",
+     "selftext": "Minute log rides with the invoice. Two hour cap on those texts, change order after, revision rounds stay the hard line",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1yc7s6h/handling_scope_creep_when_clients_text_small/19tl7astnpddu/",
+     "created_at_iso": "2026-12-03T23:54:41.000Z"
+    },
+    {
+     "id": "19tl6qsj09qm8",
+     "subreddit": "smallbusiness",
+     "selftext": "Log every text the same day and send one tally with the invoice. Those 20 minute tweaks add up to half a day a month, so a monthly buffer beats chasing each one. Keep the two revision rounds as the hard line.",
+     "score": 1,
+     "url": null,
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1yc7s6h/handling_scope_creep_when_clients_text_small/19tl6qsj09qm8/",
+     "created_at_iso": "2026-12-03T23:42:14.000Z"
+    }
+   ],
+   "after": "1796316610",
+   "_tier": "arctic-shift"
+  }
+ ],
+ "/v1/reddit/search?subreddit=smallbusiness&filter=posts": [
+  200,
+  {
+   "success": true,
+   "credits_charged": 1,
+   "posts": [
+    {
+     "id": "1yct03n",
+     "subreddit": "smallbusiness",
+     "title": "Who is the best banking option for a small Lawn Care business?",
+     "selftext": "For the sake of keeping it brief, Chase and I are at the point that I have no other choice but to leave their bank. Their mobile app isn't letting me send invoices, is having issues verifying me which has led to nearly 9 hours on the phone with them over the last 2 day being shuffled from one call center to the next instead of actually getting help. So now I'm stuck unable to invoice my clients and the last two people I spoke with basically gave me the \"we can't help you, we can't do anything to fix this, good luck\" then transferred me back to the main menu to try and start over. \n\nAnyway, at this point as a business I don't have any other option but to deem them unreliable. They can't fix two issues, they have no other way for me to invoice, they cannot transfer me to anybody above them or to the resolutions department that's handling the case.\n\nWhat I'm looking for is a place with a lot of Brick and Mortar sites so that I can go in if necessary. I'm looking for one that hopefully has the app integrated invoicing as I really enjoyed that feature and preferrable a place that has good loan options and investment assistance for when I'm ready for that. Basically, I'm looking for Chase but without the Chase part. \n\nAny help is appreciated. I'm not looking for people to do the research for me, I just want a place that has a brain cell and can help me not lose money. ",
+     "score": 1,
+     "url": "https://www.reddit.com/r/smallbusiness/comments/1yct03n/who_is_the_best_banking_option_for_a_small_lawn/",
+     "permalink": "https://www.reddit.com/r/smallbusiness/comments/1yct03n/who_is_the_best_banking_option_for_a_small_lawn/",
+     "created_at_iso": "2026-12-04T16:49:22.000Z"
+    }
+   ],
+   "after": null,
+   "_tier": "arctic-shift"
+  }
+ ]
+}
